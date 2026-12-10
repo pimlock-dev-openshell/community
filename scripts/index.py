@@ -10,8 +10,10 @@ usage:
   python3 scripts/index.py names [--active] print one repository per line
 
 The online check reads GITHUB_TOKEN when set. It fails when a repository is
-missing, when its archived state disagrees with its designation, or when an
-extension's extension.toml disagrees with the index.
+missing, when its archived state disagrees with its designation, when an
+extension's extension.toml disagrees with the index, or when its CODEOWNERS
+does not give .github/ to core-maintainers and the rest to the extension's
+maintainers.
 """
 
 import json
@@ -129,6 +131,28 @@ def raw_file(repository, path):
         return response.read()
 
 
+def codeowners_errors(extension, text):
+    """Check that core maintainers own .github/ and the maintainers own the rest."""
+    core = f"@{extension['repository'].split('/')[0]}/core-maintainers"
+    default_owners = github_owners = None
+    for line in text.splitlines():
+        fields = line.split("#", 1)[0].split()
+        if not fields:
+            continue
+        pattern, owners = fields[0], fields[1:]
+        # The last matching rule wins, so a later * also covers .github/.
+        if pattern == "*":
+            default_owners = github_owners = owners
+        elif pattern in ("/.github/", "/.github/**", ".github/"):
+            github_owners = owners
+    errors = []
+    if default_owners != [extension["maintainers"]]:
+        errors.append(f"CODEOWNERS gives * to {default_owners}, the index has {extension['maintainers']}")
+    if github_owners != [core]:
+        errors.append(f"CODEOWNERS gives /.github/ to {github_owners}, it must be {core} alone")
+    return errors
+
+
 def check_online(extensions):
     errors = []
     for extension in extensions:
@@ -151,6 +175,11 @@ def check_online(extensions):
         for key in ("name", "kind", "language"):
             if metadata.get(key) != extension[key]:
                 errors.append(f"{name}: extension.toml has {key} = {metadata.get(key)!r}, the index has {extension[key]!r}")
+        codeowners = raw_file(extension["repository"], ".github/CODEOWNERS")
+        if codeowners is None:
+            errors.append(f"{name}: repository has no .github/CODEOWNERS")
+        else:
+            errors.extend(f"{name}: {error}" for error in codeowners_errors(extension, codeowners.decode()))
         release = github(f"repos/{extension['repository']}/releases/latest")
         print(f"{name}: {extension['designation']}, latest release {release['tag_name'] if release else 'none'}")
     return errors

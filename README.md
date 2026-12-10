@@ -19,6 +19,8 @@ To install an extension for OpenShell `X.Y.x`, use its image tag `:X.Y`, such as
 
 Use the [proposal form](https://github.com/pimlock-dev-openshell/community/issues/new?template=propose-extension.yml). [RULES.md](RULES.md#accepting-an-extension) lists what an extension needs.
 
+Repositories, teams, access, and rulesets live in [infra](https://github.com/pimlock-dev-openshell/infra).
+
 ## Scripts
 
 | Script | What it does |
@@ -26,5 +28,4 @@ Use the [proposal form](https://github.com/pimlock-dev-openshell/community/issue
 | `scripts/index.py check` | Validates `extensions.toml` and fails when the table above is stale. CI runs it. |
 | `scripts/index.py render` | Rewrites the table above from `extensions.toml`. |
 | `scripts/index.py online` | Also checks every repository on GitHub. CI runs it daily. |
-| `scripts/apply-settings.sh` | Applies teams, rulesets, and security settings to every repository. Needs an org owner. |
 | `scripts/bump-all.sh <version>` | Opens an OpenShell bump pull request in every active extension. |
