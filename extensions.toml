@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Index of extensions. scripts/index.py validates this file and renders the
+# table in README.md. RULES.md defines the designations.
+
+[[extension]]
+name = "content-guard"
+repository = "pimlock-dev-openshell/content-guard"
+designation = "supported"
+kind = "supervisor-middleware"
+language = "rust"
+description = "Redacts or denies configured terms in HTTP bodies and WebSocket text messages."
+maintainers = "@pimlock-dev-openshell/content-guard-maintainers"
+sponsor = "@pimlock"
+
+[[extension]]
+name = "header-stamp"
+repository = "pimlock-dev-openshell/header-stamp"
+designation = "example"
+kind = "supervisor-middleware"
+language = "python"
+description = "Adds configured headers and the sandbox name to outgoing HTTP requests."
+maintainers = "@pimlock-dev-openshell/header-stamp-maintainers"
+sponsor = "@pimlock"
