@@ -19,7 +19,7 @@ To install an extension for OpenShell `X.Y.x`, use its image tag `:X.Y`, such as
 
 Use the [proposal form](https://github.com/pimlock-dev-openshell/community/issues/new?template=propose-extension.yml). [RULES.md](RULES.md#accepting-an-extension) lists what an extension needs.
 
-Repositories, teams, access, and rulesets live in [infra](https://github.com/pimlock-dev-openshell/infra).
+Core maintainers manage repositories, teams, access, and rulesets in a private infra repository.
 
 ## Scripts
 
