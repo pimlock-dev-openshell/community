@@ -23,11 +23,11 @@ Propose an extension with the [proposal form](https://github.com/pimlock-dev-ope
 - The Apache 2.0 license.
 - Passing CI, including the compatibility check against the OpenShell release the organization currently pins.
 
-The sponsor adds the extension to [infra](https://github.com/pimlock-dev-openshell/infra#adding-an-extension), which creates the repository and the maintainers team. Once its CI passes, the sponsor opens the pull request that adds it to the index.
+The sponsor adds the extension to the private infra repository, which creates the repository and the maintainers team. Once its CI passes, the sponsor opens the pull request that adds it to the index.
 
 ## Repository settings
 
-[infra](https://github.com/pimlock-dev-openshell/infra) applies the same settings to every repository:
+The infra repository, which only core maintainers can see, applies the same settings to every repository:
 
 - A ruleset on `main` that requires a pull request, an approval from a code owner, and passing DCO and CI checks, and blocks force pushes and deletion.
 - The extension's maintainers team gets the maintain role. Org owners keep admin, so they can change, transfer, or archive any repository.
