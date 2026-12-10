@@ -1,11 +1,11 @@
-name: Propose an extension
-description: Propose a new extension for this organization.
+name: Propose a project
+description: Propose a new project for this organization.
 title: "Proposal: "
 labels: [proposal]
 body:
   - type: markdown
     attributes:
-      value: RULES.md lists what an extension needs before it is accepted.
+      value: A project is one repository built around one use case. RULES.md lists what a project needs before it is accepted.
   - type: input
     id: name
     attributes:
@@ -16,8 +16,8 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: What it does
-      description: What the extension does, and why it belongs outside OpenShell core.
+      label: Use case
+      description: The problem the project solves, the extensions it will hold, and why it belongs outside OpenShell core.
     validations:
       required: true
   - type: dropdown
@@ -29,20 +29,11 @@ body:
         - Supported
     validations:
       required: true
-  - type: dropdown
-    id: language
-    attributes:
-      label: Language
-      options:
-        - Python
-        - Rust
-    validations:
-      required: true
   - type: input
     id: maintainers
     attributes:
       label: Maintainers
-      description: GitHub handles of the people who will maintain it. Supported extensions need at least two.
+      description: GitHub handles of the people who will maintain it. Supported projects need at least two.
     validations:
       required: true
   - type: input
@@ -54,4 +45,4 @@ body:
     id: repository
     attributes:
       label: Existing repository
-      description: A repository to transfer in, if the extension already exists.
+      description: A repository to transfer in, if the project already exists.
