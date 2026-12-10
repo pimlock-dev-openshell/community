@@ -19,19 +19,23 @@ Propose an extension with the [proposal form](https://github.com/pimlock-dev-ope
 
 - A sponsor, a core maintainer who agrees to watch the extension and is named in the index.
 - A maintainers team with at least one member. Supported extensions need at least two.
-- A repository created from [extension-template](https://github.com/pimlock-dev-openshell/extension-template), or an existing repository transferred in and changed to match the [repository contract](https://github.com/pimlock-dev-openshell/workflows#extension-repository-contract).
+- A repository created from [repo-template](https://github.com/pimlock-dev-openshell/repo-template), or an existing repository transferred in and changed to match the [repository contract](https://github.com/pimlock-dev-openshell/workflows#extension-repository-contract).
 - The Apache 2.0 license.
 - Passing CI, including the compatibility check against the OpenShell release the organization currently pins.
 
-The sponsor opens the pull request that adds the extension to the index. An org owner then runs `scripts/apply-settings.sh`.
+The sponsor adds the extension to [infra](https://github.com/pimlock-dev-openshell/infra#adding-an-extension), which creates the repository and the maintainers team. Once its CI passes, the sponsor opens the pull request that adds it to the index.
 
 ## Repository settings
 
-`scripts/apply-settings.sh` applies the same settings to every repository in the index:
+[infra](https://github.com/pimlock-dev-openshell/infra) applies the same settings to every repository:
 
 - A ruleset on `main` that requires a pull request, an approval from a code owner, and passing DCO and CI checks, and blocks force pushes and deletion.
 - The extension's maintainers team gets the maintain role. Org owners keep admin, so they can change, transfer, or archive any repository.
-- Private vulnerability reporting is on.
+- Workflows can use only actions from this organization, from GitHub, and from a short list in infra.
+
+## CI changes
+
+CI runs on the organization's runners, and the release holds a token that can push images. So core maintainers own `.github/` in every extension repository, and review every change to its workflows and to `CODEOWNERS`. The extension's maintainers own the rest. The daily index check fails when an extension's `CODEOWNERS` differs.
 
 ## Versioning
 
